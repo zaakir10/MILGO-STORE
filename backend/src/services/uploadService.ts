@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AppError } from '../utils/errors.js';
@@ -9,9 +10,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_UPLOADS_BASE_DIR = resolve(__dirname, '../../uploads');
 
 export function getProductUploadsDir(): string {
+  // Vercel serverless filesystems are read-only outside `/tmp`.
   const base = process.env.SSOMA_UPLOAD_DIR?.trim()
     ? resolve(process.env.SSOMA_UPLOAD_DIR.trim())
-    : DEFAULT_UPLOADS_BASE_DIR;
+    : process.env.VERCEL
+      ? join(tmpdir(), 'ssoma-uploads')
+      : DEFAULT_UPLOADS_BASE_DIR;
   const productsDir = join(base, 'products');
   if (!existsSync(productsDir)) {
     mkdirSync(productsDir, { recursive: true });

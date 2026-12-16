@@ -146,7 +146,14 @@ export function isValidBotSharedSecret(val: string): boolean {
 }
 
 function loadEnv(): Env {
-  const parsed = EnvSchema.safeParse(process.env);
+  // Normalize empty/whitespace-only OS env vars to undefined so Zod `.default(...)`
+  // values apply cleanly when optional variables are left blank in hosting dashboards.
+  const normalized: Record<string, string | undefined> = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    normalized[key] = typeof value === 'string' && value.trim() === '' ? undefined : value;
+  }
+
+  const parsed = EnvSchema.safeParse(normalized);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
     console.error('[env] Invalid environment configuration:');

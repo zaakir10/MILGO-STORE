@@ -4,7 +4,7 @@ import express from 'express';
 import type { Server } from 'node:http';
 import { strictTestBurstLimiter, mongoSanitizeMiddleware } from '../middleware/security.js';
 import { centralErrorHandler } from '../middleware/errorHandler.js';
-import { createApp } from '../app.js';
+import defaultApp, { createApp } from '../app.js';
 import { env, isValidBotSharedSecret } from '../config/env.js';
 import {
   decryptSensitivePayload,
@@ -247,6 +247,62 @@ test('7. Sifalo webhook route POST /api/v1/webhooks/sifalo reaches sifaloWebhook
     assert.equal(signedProbeBody.error.code, 'MISSING_SIFALO_REFERENCE');
   } finally {
     env.SIFALO_WEBHOOK_SECRET = prevSecret;
+    await new Promise<void>((r) => srv.close(() => r()));
+  }
+});
+
+test('8. Vercel serverless default Express export serves /, /favicon.ico, /health, and /api/v1/config without crashing when DB is unconfigured', async () => {
+  assert.equal(typeof defaultApp, 'function', 'app.ts must export default Express handler for Vercel');
+
+  const prevMongoUri = env.MONGODB_URI;
+  env.MONGODB_URI = '';
+
+  const serverlessApp = createApp({ ensureDbOnRequest: true });
+  let srv!: Server;
+  await new Promise<void>((r) => {
+    srv = serverlessApp.listen(0, '127.0.0.1', () => r());
+  });
+  const addr = srv.address();
+  if (!addr || typeof addr === 'string') throw new Error('Bind failed');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const rootRes = await fetch(`${baseUrl}/`, {
+      headers: { 'X-Forwarded-For': '203.0.113.10' },
+    });
+    assert.equal(rootRes.status, 200);
+    const rootJson = (await rootRes.json()) as {
+      success: boolean;
+      data: { service: string; status: string; health: string };
+    };
+    assert.equal(rootJson.success, true);
+    assert.equal(rootJson.data.service, 'ssoma-backend');
+    assert.equal(rootJson.data.status, 'ok');
+    assert.equal(rootJson.data.health, '/health');
+
+    const favRes = await fetch(`${baseUrl}/favicon.ico`);
+    assert.equal(favRes.status, 204);
+
+    const healthRes = await fetch(`${baseUrl}/health`);
+    assert.equal(healthRes.status, 200);
+    const healthJson = (await healthRes.json()) as {
+      success: boolean;
+      data: { service: string; database: string };
+    };
+    assert.equal(healthJson.success, true);
+    assert.equal(healthJson.data.service, 'ssoma-backend');
+    assert.equal(healthJson.data.database, 'disconnected');
+
+    const configRes = await fetch(`${baseUrl}/api/v1/config`);
+    assert.equal(configRes.status, 200);
+    const configJson = (await configRes.json()) as {
+      success: boolean;
+      data: { siteName: string };
+    };
+    assert.equal(configJson.success, true);
+    assert.ok(configJson.data.siteName.length > 0);
+  } finally {
+    env.MONGODB_URI = prevMongoUri;
     await new Promise<void>((r) => srv.close(() => r()));
   }
 });

@@ -20,5 +20,8 @@
     "test:bot": "npm --prefix bot test",
     "test": "npm run test:backend && npm run test:bot"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
 }

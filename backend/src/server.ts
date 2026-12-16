@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { createApp } from './app.js';
+import app from './app.js';
 import { connectDB } from './config/db.js';
 import {
   dotenvStatus,
@@ -13,6 +13,8 @@ import {
   stopSupplierSyncScheduler,
 } from './services/ggSomaService.js';
 import { runPendingMigrations } from './migrations/runMigrations.js';
+
+const isVercelServerless = Boolean(process.env.VERCEL);
 
 async function bootstrap() {
   const startup = validateStartupConfig();
@@ -35,7 +37,6 @@ async function bootstrap() {
     }
   }
 
-  const app = createApp();
   const server = app.listen(env.PORT, env.HOST, () => {
     logger.info(
       {
@@ -75,4 +76,10 @@ async function bootstrap() {
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
 }
 
-void bootstrap();
+// On Vercel Serverless, export the Express app directly without binding a port,
+// calling process.exit(1), or spawning background setInterval schedulers.
+if (!isVercelServerless) {
+  void bootstrap();
+}
+
+export default app;
