@@ -1,0 +1,24 @@
+{
+  "name": "ssoma-platform",
+  "version": "1.0.0",
+  "description": "SSoma — Production Digital Products & Services Reseller Platform (Independent Frontend, Backend, and Telegram Bots)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:bot": "npm --prefix bot run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:bot": "npm --prefix bot run build",
+    "build": "npm run build:backend && npm run build:bot && npm run build:frontend",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix bot run typecheck && npm --prefix frontend run typecheck",
+    "test:backend": "npm --prefix backend test",
+    "test:bot": "npm --prefix bot test",
+    "test": "npm run test:backend && npm run test:bot"
+  },
+  "license": "UNLICENSED"
+}

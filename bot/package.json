@@ -1,0 +1,32 @@
+{
+  "name": "@ssoma/bot",
+  "version": "1.0.0",
+  "description": "SSoma Telegram Customer Bot & Telegram Admin Bot",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:customer": "tsx watch src/run-customer.ts",
+    "dev:admin": "tsx watch src/run-admin.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:customer": "node dist/run-customer.js",
+    "start:admin": "node dist/run-admin.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "telegraf": "^4.16.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

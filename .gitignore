@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build & Generated Outputs
+dist/
+**/dist/
+.next/
+**/.next/
+.next-dev/
+**/.next-dev/
+out/
+**/out/
+build/
+**/build/
+.cache/
+**/.cache/
+.turbo/
+**/.turbo/
+.vercel/
+**/.vercel/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.*
+.env.local
+.env.production
+.env.development
+.env.test
+!.env.example
+**/.env
+**/.env.*
+**/.env.local
+**/.env.production
+**/.env.development
+**/.env.test
+!**/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Logs & Runtime
+logs/
+**/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Testing, Coverage & Temporary Artifacts
+coverage/
+**/coverage/
+.nyc_output/
+.tmp-mongo*/
+**/.tmp-mongo*/
+*.tmp
+*.bak
+*.orig
+
+# Local Database, Backups & Runtime Uploads
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.archive.gz
+*.archive.gz.enc
+uploads/
+**/uploads/
+
+# OS & IDE Temporary Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

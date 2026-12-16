@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Centralized SSoma Indigo + Slate Brand Tokens (Light Mode) */
+  --ssoma-primary: #4f46e5;
+  --ssoma-primary-hover: #4338ca;
+  --ssoma-primary-soft: #eef2ff;
+  --ssoma-accent: #4f46e5;
+
+  --ssoma-bg: #f8fafc;
+  --ssoma-surface: #ffffff;
+  --ssoma-surface-secondary: #f1f5f9;
+  --ssoma-text: #0f172a;
+  --ssoma-text-secondary: #475569;
+  --ssoma-border: #e2e8f0;
+
+  /* Semantic Status Colors */
+  --ssoma-success: #16a34a;
+  --ssoma-warning: #d97706;
+  --ssoma-error: #dc2626;
+  --ssoma-info: #0284c7;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Centralized SSoma Indigo + Deep Midnight Slate Tokens (Dark Mode) */
+  --ssoma-primary: #5b52f6;
+  --ssoma-primary-hover: #4f46e5;
+  --ssoma-primary-soft: rgba(91, 82, 246, 0.16);
+  --ssoma-accent: #818cf8;
+
+  --ssoma-bg: #0b1120;
+  --ssoma-surface: #131c31;
+  --ssoma-surface-secondary: #1a243d;
+  --ssoma-text: #f8fafc;
+  --ssoma-text-secondary: #94a3b8;
+  --ssoma-border: #24324d;
+
+  /* Semantic Status Colors */
+  --ssoma-success: #16a34a;
+  --ssoma-warning: #d97706;
+  --ssoma-error: #dc2626;
+  --ssoma-info: #0284c7;
+
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--ssoma-bg);
+  color: var(--ssoma-text);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(79, 70, 229, 0.22);
+  color: inherit;
+}
+
+/* Balanced Scrollbar (Light & Dark) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ssoma-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+@layer components {
+  .ssoma-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .ssoma-card {
+    @apply rounded-2xl border border-[#E2E8F0] bg-white shadow-card transition-colors duration-200 dark:border-[#273449] dark:bg-[#111827] dark:text-[#F8FAFC];
+  }
+
+  .ssoma-card-interactive {
+    @apply rounded-2xl border border-[#E2E8F0] bg-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4F46E5]/45 hover:shadow-elevated dark:border-[#273449] dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:border-[#818CF8]/55;
+  }
+
+  .ssoma-dash-card {
+    @apply rounded-2xl border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors duration-150 dark:border-[#273449] dark:bg-[#111827] dark:text-[#F8FAFC];
+  }
+
+  .ssoma-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#4338CA] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/40 disabled:cursor-not-allowed disabled:opacity-50 dark:focus:ring-[#818CF8]/45;
+  }
+
+  .ssoma-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#4338CA] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ssoma-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#4338CA] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ssoma-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-5 py-2.5 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:border-[#4F46E5]/50 hover:bg-[#EEF2FF] hover:text-[#4338CA] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#273449] dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:border-[#818CF8]/50 dark:hover:bg-[#1E293B] dark:hover:text-white;
+  }
+
+  .ssoma-input {
+    @apply w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20 dark:border-[#273449] dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:placeholder-[#94A3B8]/60 dark:focus:border-[#818CF8] dark:focus:ring-[#818CF8]/25;
+  }
+
+  .ssoma-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8];
+  }
+
+  /* Unified Storefront Header Control System (identical height, border, radius & visual weight) */
+  .ssoma-header-control {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#E2E8F0] bg-white px-3 text-[13px] font-medium leading-none text-[#0F172A] transition-colors duration-150 hover:border-[#CBD5E1] hover:bg-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]/30 active:scale-[0.98] dark:border-[#273449] dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:border-[#334155] dark:hover:bg-[#1E293B] dark:focus-visible:ring-[#818CF8]/40 md:h-10 md:px-3.5;
+  }
+
+  .ssoma-header-control-icon {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-white text-[#475569] transition-colors duration-150 hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]/30 active:scale-[0.98] dark:border-[#273449] dark:bg-[#111827] dark:text-[#94A3B8] dark:hover:border-[#334155] dark:hover:bg-[#1E293B] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-[#818CF8]/40 md:h-10 md:w-10;
+  }
+}
+
+/* Global Dark Mode adaptation for Clerk Core 3 Popovers & Hosted Auth Elements */
+.dark .cl-card,
+.dark .cl-userButtonPopoverCard,
+.dark .cl-popoverBox {
+  background-color: #111827 !important;
+  border-color: #273449 !important;
+  color: #f8fafc !important;
+}
+
+.dark .cl-headerTitle,
+.dark .cl-userPreviewMainIdentifier,
+.dark .cl-formFieldLabel,
+.dark .cl-socialButtonsBlockButtonText,
+.dark .cl-userButtonPopoverActionButtonText {
+  color: #f8fafc !important;
+}
+
+.dark .cl-headerSubtitle,
+.dark .cl-userPreviewSecondaryIdentifier,
+.dark .cl-dividerText,
+.dark .cl-footerActionText {
+  color: #94a3b8 !important;
+}
+
+.dark .cl-formFieldInput {
+  background-color: #0b1120 !important;
+  border-color: #273449 !important;
+  color: #f8fafc !important;
+}
+
+.dark .cl-socialButtonsBlockButton,
+.dark .cl-userButtonPopoverActionButton:hover {
+  background-color: #1e293b !important;
+  border-color: #273449 !important;
+}
+
+.dark .cl-dividerLine {
+  background-color: #273449 !important;
+}
+
+.dark .cl-footer {
+  background: #111827 !important;
+  border-top-color: #273449 !important;
+}
+
+/* Mobile-First PWA Safe Area & Smooth Horizontal Rail Utilities */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle SaaS Monogram Watermark Surface for Product Card Header */
+.ssoma-product-card-pattern {
+  background-color: #f7f8fc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72' fill='none'%3E%3Ctext x='8' y='28' font-family='Plus Jakarta Sans, Inter, sans-serif' font-size='20' font-weight='800' letter-spacing='-1' fill='%230F172A' fill-opacity='0.038'%3Ess%3C/text%3E%3Ctext x='56' y='64' font-family='Plus Jakarta Sans, Inter, sans-serif' font-size='20' font-weight='800' letter-spacing='-1' fill='%230F172A' fill-opacity='0.038'%3Ess%3C/text%3E%3Cpath d='M48 16v4M46 18h4M16 52v4M14 54h4' stroke='%230F172A' stroke-opacity='0.055' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 96px 72px;
+}
+
+.dark .ssoma-product-card-pattern {
+  background-color: #1c1b1d;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72' fill='none'%3E%3Ctext x='8' y='28' font-family='Plus Jakarta Sans, Inter, sans-serif' font-size='20' font-weight='800' letter-spacing='-1' fill='%23FFFFFF' fill-opacity='0.042'%3Ess%3C/text%3E%3Ctext x='56' y='64' font-family='Plus Jakarta Sans, Inter, sans-serif' font-size='20' font-weight='800' letter-spacing='-1' fill='%23FFFFFF' fill-opacity='0.042'%3Ess%3C/text%3E%3Cpath d='M48 16v4M46 18h4M16 52v4M14 54h4' stroke='%23FFFFFF' stroke-opacity='0.055' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+@keyframes ssomaInstallSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ssoma-install-sheet-in {
+  animation: ssomaInstallSheetIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

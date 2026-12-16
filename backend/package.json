@@ -1,0 +1,51 @@
+{
+  "name": "@ssoma/backend",
+  "version": "1.0.0",
+  "description": "SSoma digital products & services reseller platform - backend API",
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "migrate": "tsx src/migrations/runMigrations.ts",
+    "seed:catalog": "tsx src/scripts/seedCatalog.ts",
+    "enroll:superadmin": "tsx src/scripts/enrollSuperAdmin.ts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test:unit": "tsx --test \"src/**/*.test.ts\""
+  },
+  "keywords": [
+    "ssoma",
+    "reseller",
+    "digital-products",
+    "api"
+  ],
+  "author": "SSoma",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@clerk/express": "^2.1.105",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "mongoose": "^9.13.2",
+    "nodemailer": "^6.10.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^6.4.17",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
